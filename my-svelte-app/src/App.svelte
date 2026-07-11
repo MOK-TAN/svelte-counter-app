@@ -1,7 +1,33 @@
 <script>
 let count = 0;
 let name = '';
+
+let task='';
+let todos = ['one','two','three'];
+
+function addTodo(){
+  if(task!=''){
+    todos =[...todos,task];
+    task ='';
+  }
+}
+
+function deleteTodo(index){
+  todos = todos.filter((x)=>todos[index] !== x )
+}
 </script>
+
+<p>todos</p>
+
+<input bind:value={task} placeholder='enter task' />
+
+<button on:click={addTodo} >add todo</button>
+
+<ul>
+{#each todos as todo,index}
+<li  >{todo} <button on:click={()=> deleteTodo(index)}>del </button> </li>
+{/each}
+</ul>
 
 <h1>welcome</h1>
 
